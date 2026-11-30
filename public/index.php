@@ -16,11 +16,6 @@ $formErrors = [
 
 $formSuccess = isset($_GET['success']) && $_GET['success'] === '1';
 
-function escape_html(string $value): string
-{
-    return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
-}
-
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $userName = isset($_POST['name']) && is_string($_POST['name'])
@@ -59,6 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 }
+
 ?>
 
 <!DOCTYPE html>
@@ -67,76 +63,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact Us</title>
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            margin: 0;
-            padding: 30px;
-        }
-
-        .container {
-            max-width: 500px;
-            margin: auto;
-            padding: 25px;
-            background-color: white;
-            border-radius: 8px;
-        }
-
-        h1 {
-            text-align: center;
-        }
-
-        label {
-            display: block;
-            margin-top: 15px;
-        }
-
-        input, textarea {
-            width: 100%;
-            padding: 10px;
-            margin-top: 5px;
-            box-sizing: border-box;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-        }
-
-        textarea {
-            height: 120px;
-        }
-
-        button {
-            margin-top: 20px;
-            padding: 10px 20px;
-            background-color: #2563eb;
-            color: white;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-        }
-
-        .error {
-            color: red;
-            font-size: 14px;
-        }
-
-        .success {
-            color: green;
-            text-align: center;
-        }
-    </style>
 </head>
 
 <body>
-
-<div class="container">
 
     <h1>Contact Us</h1>
 
     <?php if ($formSuccess): ?>
 
-        <p class="success">Your form was submitted successfully!</p>
+        <p> Your form was submitted successfully! </p>
 
     <?php else: ?>
 
@@ -147,51 +82,53 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <input
                     type="text"
                     name="name"
-                    value="<?php echo escape_html($userName); ?>"
+                    value="<?php echo htmlspecialchars($userName, ENT_QUOTES, 'UTF-8'); ?>"
                 >
             </label>
 
             <?php if ($formErrors['name'] !== ''): ?>
                 <p class="error">
-                    <?php echo escape_html($formErrors['name']); ?>
+                    <?php echo htmlspecialchars($formErrors['name'], ENT_QUOTES, 'UTF-8'); ?>
                 </p>
             <?php endif; ?>
 
+            <br>
 
             <label>
                 Email
                 <input
                     type="email"
                     name="email"
-                    value="<?php echo escape_html($userEmail); ?>"
+                    value="<?php echo htmlspecialchars($userEmail, ENT_QUOTES, 'UTF-8'); ?>"
                 >
             </label>
 
             <?php if ($formErrors['email'] !== ''): ?>
                 <p class="error">
-                    <?php echo escape_html($formErrors['email']); ?>
+                    <?php echo htmlspecialchars($formErrors['email'], ENT_QUOTES, 'UTF-8'); ?>
                 </p>
             <?php endif; ?>
 
+            <br>
 
             <label>
                 Message
-                <textarea name="message"><?php echo escape_html($userMessage); ?></textarea>
+                <textarea name="message"><?php echo htmlspecialchars($userMessage, ENT_QUOTES, 'UTF-8'); ?></textarea>
             </label>
 
             <?php if ($formErrors['message'] !== ''): ?>
                 <p class="error">
-                    <?php echo escape_html($formErrors['message']); ?>
+                    <?php echo htmlspecialchars($formErrors['message'], ENT_QUOTES, 'UTF-8'); ?>
                 </p>
             <?php endif; ?>
+
+            <br>
 
             <button type="submit">Send</button>
 
         </form>
 
     <?php endif; ?>
-
-</div>
 
 </body>
 </html>
